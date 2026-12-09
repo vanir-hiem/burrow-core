@@ -1,0 +1,15 @@
+{
+  "name": "burrow-core",
+  "version": "1.0.0",
+  "description": "Shared foundation for the Burrow apps: crash-safe settings, encrypted secrets, state, a scrubbed error log, notifications and HTTP helpers. No dependencies.",
+  "main": "index.js",
+  "files": ["index.js", "lib/"],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["electron", "config", "secrets", "notifications", "self-hosted"],
+  "author": "vanir-hiem",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/vanir-hiem/burrow-core.git" }
+}
