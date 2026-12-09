@@ -138,6 +138,40 @@ test('notify: problems open once, escalate, and resolve', async () => {
   n.stop();
 });
 
+test('notify: display hints reach transports; escalation delay can follow settings', async () => {
+  const events = []; let mins = 0.0005;
+  const n = core.createNotifier({ transports: [e => events.push(e)], escalateAfterMin: () => mins });
+  n.say('event', 'Level up', 'Fishing 70', { anim: 'celebrate', toast: true });
+  assert.equal(events[0].anim, 'celebrate');
+  assert.equal(events[0].toast, true);
+  n.problem('a', 'A down', 'x');
+  await new Promise(r => setTimeout(r, 80));
+  const esc = events.find(e => e.kind === 'escalate');
+  assert.ok(esc, 'escalates after the delay the function returned');
+  assert.equal(esc.minutes, 0.0005);
+  mins = 'nonsense'; n.problem('b', 'B down', 'y');
+  await new Promise(r => setTimeout(r, 80));
+  assert.equal(events.filter(e => e.kind === 'escalate').length, 1, 'a bad setting falls back to 3 minutes');
+  n.stop();
+});
+
+test('ntfyTransport reads the server each time', async () => {
+  const sent = []; const real = global.fetch;
+  global.fetch = async (url, o) => { sent.push({ url, o }); return { ok: true }; };
+  try {
+    let server = 'https://one.example/';
+    const t = core.ntfyTransport({ topic: () => 'topic', server: () => server, prefix: 'App: ' });
+    await t({ kind: 'escalate', title: 'Down', message: 'm', minutes: 3 });
+    server = 'https://two.example';
+    await t({ kind: 'resolved', title: 'Down', message: 'back', downMs: 6e5, wasEscalated: true });
+    await t({ kind: 'resolved', title: 'Other', message: 'back', downMs: 1, wasEscalated: false });
+    assert.equal(sent.length, 2, 'only escalated problems send a recovery');
+    assert.equal(sent[0].url, 'https://one.example/topic');
+    assert.equal(sent[1].url, 'https://two.example/topic');
+    assert.equal(sent[0].o.headers.Title, 'App: Down');
+  } finally { global.fetch = real; }
+});
+
 test('inQuietHours handles ranges across midnight', () => {
   const q = { enabled: true, start: 22, end: 7 };
   assert.equal(core.inQuietHours(q, 23), true);

@@ -22,7 +22,7 @@ the rules about secrets drift apart. The decision and the options weighed are in
 Each app pins a tagged version, so a change here never reaches an app until that app chooses to update:
 
 ```json
-"dependencies": { "burrow-core": "github:vanir-hiem/burrow-core#v1.0.0" }
+"dependencies": { "burrow-core": "github:vanir-hiem/burrow-core#v1.1.0" }
 ```
 
 For local work on both at once: `npm link ../burrow-core` in the app.
@@ -68,7 +68,7 @@ The rules this code enforces for every app are in [docs/design-rules.md](docs/de
 npm test
 ```
 
-15 tests on Node's built-in runner cover settings round-trips, recovery from a corrupted settings file and from
+17 tests on Node's built-in runner cover settings round-trips, recovery from a corrupted settings file and from
 secrets encrypted with the wrong key, backup rotation, redaction, notifier cooldowns, quiet hours and escalation.
 CI runs them on Linux and Windows for every push.
 

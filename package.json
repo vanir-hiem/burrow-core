@@ -1,6 +1,6 @@
 {
   "name": "burrow-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared foundation for the Burrow apps: crash-safe settings, encrypted secrets, state, a scrubbed error log, notifications and HTTP helpers. No dependencies.",
   "main": "index.js",
   "files": ["index.js", "lib/"],
