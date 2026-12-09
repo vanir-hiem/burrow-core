@@ -5,7 +5,7 @@
   "main": "index.js",
   "files": ["index.js", "lib/"],
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "engines": { "node": ">=20" },
   "keywords": ["electron", "config", "secrets", "notifications", "self-hosted"],
