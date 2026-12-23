@@ -7,6 +7,7 @@ const { createStore } = require('./lib/store');
 const { createErrlog, redact } = require('./lib/errlog');
 const { createNotifier, ntfyTransport, inQuietHours } = require('./lib/notify');
 const { createHttp, run, processes, launchDetached, ago, isWin } = require('./lib/net');
+const { createUpdater, newer } = require('./lib/update');
 const atomic = require('./lib/atomic');
 
 // One call that wires the usual set together for an app.
@@ -22,7 +23,7 @@ function createApp({ dir, defaults, cipher, allowPlain, transports = [], userAge
 }
 
 module.exports = {
-  createApp, createConfig, createStore, createErrlog, createNotifier, createHttp,
+  createApp, createConfig, createStore, createErrlog, createNotifier, createHttp, createUpdater, newer,
   electronCipher, keyCipher, keyFromEnvOrFile, plainCipher, ntfyTransport,
   merge, redact, inQuietHours, run, processes, launchDetached, ago, isWin, atomic,
 };

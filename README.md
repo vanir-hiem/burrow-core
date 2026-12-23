@@ -57,6 +57,7 @@ app.errlog.record('archive', err);                 // tokens and saved keys are 
 | `createErrlog` | "Recent problems" list | Every message is scrubbed of saved keys, webhook URLs and token shapes; repeats merge |
 | `createNotifier` | Messages, open problems, escalation | Mute, quiet hours and cooldowns in one place; transports are swappable and a failing one never blocks the rest |
 | `createHttp` | `fetch` with a timeout and readable errors | Failures are logged through errlog |
+| `createUpdater`, `newer` | Updates from the app's own GitHub releases | Only runs an installer that matches its published SHA-256, only when the person asks, and leaves no old installers behind |
 | `run`, `processes`, `launchDetached`, `ago` | Process and formatting helpers | Windows and Linux |
 
 ## Design rules
