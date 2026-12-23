@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+For updating Burrow Hub, Writer and Server from inside the app. Nothing breaks for 1.1.0 callers.
+- `createUpdater`: `check()` looks at the app's public GitHub releases; `install()` downloads the installer, runs it silently only if it matches its SHA-256, and closes the app; `tidy()` removes old installers.
+- `newer(a, b)` compares versions.
+- 22 tests.
+
 ## 1.1.0 (2026-12-08)
 For Burrow Buddy moving onto burrow-core. Nothing breaks for 1.0.0 callers.
 - `createNotifier`: `escalateAfterMin` may be a function, so a settings change applies to the next problem; a bad value falls back to 3.
